@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail UMKM - Dapur Bu Siti</title>
+    <style>
+        /* Gaya Global (Sama dengan index) */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f4; color: #333; }
+        
+        /* Header & Footer (Sama dengan index) */
+        header, footer { background-color: #2c3e50; color: white; padding: 1rem 2rem; text-align: center; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 20px; margin-top: 10px; }
+        nav a { color: white; text-decoration: none; }
+
+        /* Container Detail */
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        
+        /* Breadcrumb (Navigasi Kecil) */
+        .breadcrumb { margin-bottom: 20px; color: #666; }
+        .breadcrumb a { text-decoration: none; color: #2980b9; font-weight: bold; }
+
+        /* Layout Detail */
+        .detail-wrapper {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        /* Bagian Foto Utama */
+        .detail-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        .main-img {
+            width: 100%;
+            height: 300px;
+            background-color: #ffeaa7; /* Ganti dengan warna sesuai kategori/foto asli */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Bagian Informasi */
+        .detail-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .badge {
+            background-color: #e67e22;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .title { font-size: 2rem; margin: 10px 0; }
+        .description { line-height: 1.6; color: #555; margin-bottom: 20px; }
+
+        /* Tabel Info Singkat */
+        .info-table { width: 100%; margin-bottom: 20px; border-collapse: collapse; }
+        .info-table td { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .info-table td:first-child { font-weight: bold; width: 120px; color: #2c3e50; }
+
+        /* Tombol Aksi */
+        .action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        
+        .btn-wa { background-color: #25D366; color: white; } /* Warna WhatsApp */
+        .btn-wa:hover { background-color: #1ebc57; }
+        
+        .btn-map { background-color: #3498db; color: white; }
+        .btn-map:hover { background-color: #2980b9; }
+
+        /* Galeri Produk Kecil */
+        .product-gallery { margin-top: 40px; }
+        .gallery-title { font-size: 1.5rem; margin-bottom: 15px; border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item {
+            height: 120px;
+            background-color: #eee;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portal UMKM</h1>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">&larr; Kembali ke Beranda</a> / Detail UMKM
+        </div>
+
+        <div class="detail-wrapper">
+            <div class="detail-image">
+                <div class="main-img">Foto Utama Produk</div>
+                </div>
+
+            <div class="detail-info">
+                <span class="badge">Kuliner</span>
+                <h2 class="title">Dapur Bu Siti</h2>
+                <p class="description">
+                    Dapur Bu Siti menyediakan berbagai macam jajanan pasar tradisional dan nasi kotak untuk berbagai acara. 
+                    Kami menggunakan bahan-bahan alami tanpa pengawet buatan. Rasa otentik warisan nenek moyang.
+                </p>
+
+                <table class="info-table">
+                    <tr>
+                        <td>Pemilik</td>
+                        <td>Ibu Siti Aminah</td>
+                    </tr>
+                    <tr>
+                        <td>Jam Buka</td>
+                        <td>08.00 - 17.00 WIB</td>
+                    </tr>
+                    <tr>
+                        <td>Lokasi</td>
+                        <td>Jl. Merdeka No. 45, Jakarta Selatan</td>
+                    </tr>
+                    <tr>
+                        <td>Harga</td>
+                        <td>Rp 5.000 - Rp 35.000</td>
+                    </tr>
+                </table>
+
+                <div class="action-buttons">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Bu%20Siti,%20saya%20tertarik%20produk%20Anda" class="btn btn-wa" target="_blank">
+                        Chat WhatsApp
+                    </a>
+                    <a href="#" class="btn btn-map">Lihat Peta</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-gallery">
+            <h3 class="gallery-title">Produk Unggulan Lainnya</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">Lemper Ayam</div>
+                <div class="gallery-item">Risoles Mayo</div>
+                <div class="gallery-item">Nasi Langgi</div>
+                <div class="gallery-item">Kue Sus</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Pojok UMKM</p>
+    </footer>
+
+</body>
+</html>

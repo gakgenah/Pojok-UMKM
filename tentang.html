@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program KKN - Pojok UMKM</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        :root {
+            --primary: #4e54c8; --secondary: #8f94fb; --accent: #ff9f43; --dark: #2d3436;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f0f2f5; color: var(--dark); overflow-x: hidden; }
+        
+        /* --- HEADER (Sama dengan Index) --- */
+        header {
+            background: rgba(255, 255, 255, 0.98); padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); backdrop-filter: blur(5px);
+        }
+        .logo a { text-decoration: none; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .logo i { margin-right: 10px; }
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav a { color: var(--dark); text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--primary); font-weight: 600; }
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; text-align: center; padding: 80px 20px 100px 20px;
+            border-radius: 0 0 50px 50px; margin-bottom: -50px; /* Overlap effect */
+        }
+        .page-header h1 { font-size: 2.8rem; margin-bottom: 10px; font-weight: 800; }
+        .page-header p { font-size: 1.1rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- INTRO CARD --- */
+        .intro-card {
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1); text-align: center;
+            margin-bottom: 60px; position: relative;
+        }
+        .intro-card h2 { color: var(--dark); margin-bottom: 20px; font-size: 2rem; }
+        .intro-card p { color: #666; line-height: 1.8; margin-bottom: 10px; }
+        .kkn-badge {
+            background: var(--accent); color: white; padding: 5px 20px; border-radius: 20px;
+            font-weight: bold; text-transform: uppercase; font-size: 0.8rem; display: inline-block; margin-bottom: 15px;
+        }
+
+        /* --- TIMELINE PROKER (ALUR KERJA) --- */
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 2rem; color: var(--primary); }
+        
+        .timeline {
+            position: relative; max-width: 800px; margin: 0 auto 80px auto;
+        }
+        /* Garis Vertikal */
+        .timeline::after {
+            content: ''; position: absolute; width: 4px; background-color: #e9ecef;
+            top: 0; bottom: 0; left: 50%; margin-left: -2px; border-radius: 2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px; position: relative; background-color: inherit; width: 50%;
+        }
+        .timeline-item::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            right: -10px; background-color: white; border: 4px solid var(--primary);
+            top: 15px; border-radius: 50%; z-index: 1;
+        }
+        
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+        .right::after { left: -10px; }
+        
+        .content {
+            padding: 20px 30px; background-color: white; position: relative;
+            border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .content:hover { transform: translateY(-5px); border-left: 5px solid var(--accent); }
+        .content h3 { color: var(--dark); margin-bottom: 10px; font-size: 1.2rem; }
+        .content p { font-size: 0.9rem; color: #666; line-height: 1.5; }
+        .content i { font-size: 2rem; color: var(--secondary); margin-bottom: 15px; display: block; }
+
+        /* --- TEAM SECTION (Opsi Tambahan) --- */
+        .team-box {
+            background: #f8f9fa; padding: 40px; border-radius: 20px; text-align: center; margin-bottom: 50px;
+        }
+        .uni-logo { font-size: 3rem; color: var(--dark); margin-bottom: 10px; opacity: 0.5; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 40px; text-align: center; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav ul { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+            nav ul.active { display: flex; }
+
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .left { text-align: left; }
+            .content i { display: inline-block; margin-right: 10px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html"><i class="fas fa-store"></i> Pojok UMKM</a></div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#katalog">Katalog</a></li>
+                <li><a href="tentang.html" class="active">Program KKN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Digitalisasi UMKM Desa</h1>
+        <p>Program Kerja Kuliah Kerja Nyata (KKN) - Divisi Kewirausahaan</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="intro-card">
+            <span class="kkn-badge">KKN Tim 10</span>
+            <h2>Mengabdi untuk Negeri, Memajukan Ekonomi Desa</h2>
+            <p>
+                Website <strong>Pojok UMKM</strong> ini adalah hasil kolaborasi mahasiswa KKN <strong>PGRI Semarang</strong> dengan para pelaku usaha di <strong>Desa Kalongan</strong>.
+            </p>
+            <p>
+                Kami menyadari besarnya potensi produk lokal desa yang belum terekspos maksimal. 
+                Melalui program ini, kami berupaya menjembatani kesenjangan teknologi agar produk desa dapat bersaing di pasar digital yang lebih luas.
+            </p>
+        </div>
+
+        <h2 class="section-title">Tahapan Program Kerja</h2>
+        
+        <div class="timeline">
+            
+            <div class="timeline-item left">
+                <div class="content">
+                    <i class="fas fa-search-location"></i>
+                    <h3>1. Mapping & Pendataan</h3>
+                    <p>Melakukan survei lapangan untuk mendata potensi UMKM, mengidentifikasi produk unggulan, serta menganalisis kendala yang dihadapi para pelaku usaha.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="content">
+                    <i class="fas fa-camera-retro"></i>
+                    <h3>2. Branding & Foto Produk</h3>
+                    <p>Membantu UMKM meningkatkan nilai jual melalui foto produk yang estetik, pembuatan logo, dan perbaikan kemasan (packaging) agar lebih menarik.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="content">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>3. Digitalisasi (Web)</h3>
+                    <p>Membangun platform "Pojok UMKM" ini sebagai etalase digital terpadu yang memudahkan siapa saja untuk melihat dan memesan produk asli desa.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="content">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>4. Pelatihan & Pendampingan</h3>
+                    <p>Memberikan edukasi kepada pelaku UMKM mengenai cara penggunaan website, pemasaran via media sosial, dan manajemen pesanan online sederhana.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-box">
+            <div class="uni-logo"><i class="fas fa-university"></i></div>
+            <h3>KKN PGRI Semarang - Periode 2026</h3>
+            <p>Kecamatan Ungaran Timur, Kabupaten Ungaran</p>
+            <p style="margin-top: 10px; font-weight: bold; color: var(--primary);">"Bersama Membangun Desa Berdikari"</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Program Kerja KKN PGRI Semarang. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("nav-list");
+            menu.classList.toggle("active");
+        }
+    </script>
+
+</body>
+</html>

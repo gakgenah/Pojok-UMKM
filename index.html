@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pojok UMKM</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLE & RESET --- */
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff9f43;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f0f2f5; color: var(--dark); overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); z-index: 1001; }
+        .logo i { margin-right: 10px; }
+        
+        /* Navigasi Desktop Default */
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav a { color: var(--dark); text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        /* Tombol Hamburger (Default Sembunyi) */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; z-index: 1001; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            min-height: 500px; /* Mencegah hero terlalu pendek di HP landscape */
+            background: linear-gradient(rgba(30, 30, 50, 0.7), rgba(30, 30, 50, 0.5)), 
+                        url('images/banner-umkm.png'); /* Pastikan path gambar benar */
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        
+        /* Font Responsif menggunakan CLAMP */
+        .hero h2 { 
+            font-size: clamp(2rem, 5vw, 3.5rem); /* Minimal 2rem, Ideal 5vw, Maksimal 3.5rem */
+            margin-bottom: 15px; 
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5); font-weight: 800; 
+        }
+        .hero p { 
+            font-size: clamp(1rem, 2vw, 1.3rem); 
+            margin-bottom: 30px; 
+            max-width: 700px; line-height: 1.6; 
+        }
+        .btn-cta {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white; padding: 12px 40px; border-radius: 50px; text-decoration: none;
+            font-weight: 700; border: none; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .btn-cta:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(78, 84, 200, 0.6); }
+
+        /* --- FILTER BUTTONS --- */
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; }
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h3 { font-size: 2.2rem; margin-bottom: 10px; }
+        
+        .filter-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+        .filter-btn {
+            background: white; border: none; padding: 10px 25px; border-radius: 30px;
+            font-weight: 600; color: #777; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary); color: white; transform: translateY(-3px); }
+
+        /* --- CARD GRID --- */
+        .umkm-grid {
+            display: grid;
+            /* Auto-fill dengan minmax 260px agar pas di HP kecil */
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+        .umkm-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s;
+            display: flex; flex-direction: column; height: 100%;
+            opacity: 0; animation: fadeUp 0.8s forwards; transform: translateY(30px);
+        }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        .umkm-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .umkm-card.hide { display: none; }
+
+        .card-img-wrapper { 
+            position: relative; height: 180px; flex-shrink: 0; overflow: hidden; 
+        }
+        .card-bg {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: rgba(255,255,255,0.8); transition: transform 0.5s;
+        }
+        .umkm-card:hover .card-bg { transform: scale(1.1); }
+        .category-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(255, 255, 255, 0.95); color: var(--dark);
+            padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+        }
+
+        .card-body { 
+            padding: 25px; display: flex; flex-direction: column; flex-grow: 1; 
+        }
+        .umkm-name { font-size: 1.4rem; margin-bottom: 5px; font-weight: 700; }
+        .location { color: #888; font-size: 0.85rem; margin-bottom: 15px; display: flex; align-items: center; gap: 5px; }
+        .umkm-desc { 
+            font-size: 0.9rem; color: #666; line-height: 1.6; margin-bottom: 20px; 
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+        }
+
+        .btn-visit {
+            display: block; width: 100%; padding: 12px; text-align: center;
+            background: var(--primary); color: white; border-radius: 8px; font-weight: 600; 
+            text-decoration: none; transition: 0.3s; margin-top: auto;
+        }
+        .btn-visit:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: white; padding: 50px 20px; text-align: center; margin-top: 80px; }
+        .social-icons a { color: white; margin: 0 10px; font-size: 1.5rem; transition: 0.3s; }
+        .social-icons a:hover { color: var(--accent); }
+
+        /* =========================================
+           RESPONSIVE / MEDIA QUERIES (BAGIAN BARU)
+           ========================================= */
+        @media (max-width: 768px) { 
+            /* 1. Header & Navigasi Mobile */
+            .menu-toggle { display: block; } /* Munculkan hamburger */
+            
+            nav ul {
+                position: absolute;
+                top: 100%; left: 0; width: 100%;
+                background: white;
+                flex-direction: column; /* Menu jadi vertikal */
+                align-items: center;
+                gap: 20px;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                
+                /* Animasi Slide */
+                display: none; /* Sembunyikan default */
+                transform-origin: top;
+            }
+
+            nav ul.active { display: flex; animation: slideDown 0.3s ease forwards; }
+
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* 2. Hero Adjustments */
+            .hero { height: 65vh; }
+            /* Font size sudah dihandle oleh CLAMP di atas */
+
+            /* 3. Filter Scroll Horizontal (Opsional UX Mobile) */
+            .filter-container {
+                gap: 8px;
+            }
+            .filter-btn { padding: 8px 15px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-store"></i> Pojok UMKM</div>
+        
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#" onclick="filterSelection('all'); closeMenu()">Beranda</a></li>
+                <li><a href="#katalog" onclick="closeMenu()">Katalog</a></li>
+                <li><a href="tentang.html" onclick="closeMenu()">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2>Bangkitkan Ekonomi Lokal</h2>
+        <p>Jelajahi karya terbaik dari tangan-tangan kreatif anak bangsa dalam satu wadah digital.</p>
+        <button class="btn-cta" onclick="document.getElementById('katalog').scrollIntoView({behavior: 'smooth'})">Mulai Belanja</button>
+    </div>
+
+    <div class="container" id="katalog">
+        <div class="section-header">
+            <h3>Kategori Pilihan</h3>
+            <p style="color: #888;">Temukan produk sesuai kebutuhan Anda</p>
+        </div>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterSelection('all')">Semua</button>
+            <button class="filter-btn" onclick="filterSelection('kuliner')"><i class="fas fa-utensils"></i> Kuliner</button>
+            <button class="filter-btn" onclick="filterSelection('fashion')"><i class="fas fa-tshirt"></i> Fashion</button>
+            <button class="filter-btn" onclick="filterSelection('jasa')"><i class="fas fa-tools"></i> Jasa</button>
+            <button class="filter-btn" onclick="filterSelection('kerajinan')"><i class="fas fa-paint-brush"></i> Kerajinan</button>
+            <button class="filter-btn" onclick="filterSelection('lainnya')"><i class="fas fa-box"></i> Lainnya</button>
+        </div>
+
+            <div class="umkm-grid">
+            <div class="umkm-card" data-category="kuliner" style="animation-delay: 0.1s;">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #ff9f43;"><i class="fas fa-hamburger"></i></div>
+                    <span class="category-badge">Kuliner</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Dapur Bu Siti</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Jakarta Selatan</div>
+                    <p class="umkm-desc">Aneka jajanan pasar dan katering nasi kotak rumahan.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+            <div class="umkm-card" data-category="fashion">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #0abde3;"><i class="fas fa-tshirt"></i></div>
+                    <span class="category-badge">Fashion</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Batik Modern Jaya</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Pekalongan</div>
+                    <p class="umkm-desc">Koleksi batik tulis dan cap dengan desain kekinian.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="kerajinan">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #e58e26;"><i class="fas fa-chair"></i></div>
+                    <span class="category-badge">Kerajinan</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Rotan Artistik</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Cirebon</div>
+                    <p class="umkm-desc">Kerajinan tangan dari rotan asli untuk dekorasi rumah estetik.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="jasa">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #5f27cd;"><i class="fas fa-soap"></i></div>
+                    <span class="category-badge">Jasa</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Laundry Kilat</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Bandung</div>
+                    <p class="umkm-desc">Cuci bersih wangi siap dalam 24 jam. Layanan antar jemput gratis.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="lainnya">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #2ecc71;"><i class="fas fa-leaf"></i></div>
+                    <span class="category-badge">Pertanian</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Hidroponik Segar</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Bogor</div>
+                    <p class="umkm-desc">Sayuran organik segar langsung dari kebun hidroponik.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="kuliner">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #6D214F;"><i class="fas fa-coffee"></i></div>
+                    <span class="category-badge">Kuliner</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Kopi Senja</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Aceh</div>
+                    <p class="umkm-desc">Warung kopi lokal dengan biji kopi pilihan nusantara.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="fashion">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #e74c3c;"><i class="fas fa-shoe-prints"></i></div>
+                    <span class="category-badge">Fashion</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Sepatu Kulit Asli</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Cibaduyut</div>
+                    <p class="umkm-desc">Sepatu kulit handmade kualitas ekspor dengan harga pengrajin lokal.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="lainnya">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #3498db;"><i class="fas fa-mobile-alt"></i></div>
+                    <span class="category-badge">Teknologi</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Servis Gadget</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Jakarta Pusat</div>
+                    <p class="umkm-desc">Solusi perbaikan HP dan Laptop mati total.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="jasa">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #1abc9c;"><i class="fas fa-motorcycle"></i></div>
+                    <span class="category-badge">Otomotif</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Bengkel Maju</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Semarang</div>
+                    <p class="umkm-desc">Bengkel servis motor terpercaya, ganti oli, dan sparepart lengkap.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+
+            <div class="umkm-card" data-category="jasa">
+                <div class="card-img-wrapper">
+                    <div class="card-bg" style="background: #fd79a8;"><i class="fas fa-spa"></i></div>
+                    <span class="category-badge">Kecantikan</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="umkm-name">Salon Cantik</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Surabaya</div>
+                    <p class="umkm-desc">Perawatan wajah dan rambut menggunakan bahan herbal alami.</p>
+                    <a href="detail-umkm.html" class="btn-visit">Lihat Detail <i class="fas fa-angle-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+            </div>
+            </div>
+    </div>
+
+    <footer>
+        <h2>Pojok UMKM</h2>
+        <p>Mendukung Pertumbuhan Ekonomi Lokal</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top:20px; opacity: 0.7;">&copy; 2026 Pojok UMKM</p>
+    </footer>
+
+    <script>
+        // 1. Fungsi Toggle Menu (Untuk Mobile)
+        function toggleMenu() {
+            var nav = document.getElementById("nav-list");
+            nav.classList.toggle("active");
+        }
+
+        // Fungsi tutup menu saat link diklik
+        function closeMenu() {
+            var nav = document.getElementById("nav-list");
+            if (nav.classList.contains("active")) {
+                nav.classList.remove("active");
+            }
+        }
+
+        // 2. Fungsi Filter (Sama seperti sebelumnya)
+        function filterSelection(c) {
+            var x = document.getElementsByClassName("umkm-card");
+            if (c == "all") c = "";
+            for (var i = 0; i < x.length; i++) {
+                x[i].classList.remove("hide");
+                if (x[i].getAttribute('data-category').indexOf(c) == -1) x[i].classList.add("hide");
+            }
+            var btns = document.getElementsByClassName("filter-btn");
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+                if(btns[i].getAttribute('onclick').includes(c || 'all')) btns[i].classList.add("active");
+            }
+        }
+        filterSelection("all");
+    </script>
+</body>
+</html>
